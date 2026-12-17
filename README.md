@@ -8,14 +8,14 @@ LangChain ended maintenance of `langchain-community`. This fork lets existing RA
 
 ## Migrate an existing project
 
-1. In `requirements.txt` or `pyproject.toml`, replace `langchain-community` with `document-loader-compat[basic-loaders]==0.1.0rc3` if you use `PyPDFLoader` or `WebBaseLoader`. If you only use `TextLoader`, use `document-loader-compat==0.1.0rc3`. Regenerate your lockfile if you use one.
+1. In `requirements.txt` or `pyproject.toml`, replace `langchain-community` with `document-loader-compat[basic-loaders]==0.1.0rc4` if you use `PyPDFLoader` or `WebBaseLoader`. If you only use `TextLoader`, use `document-loader-compat==0.1.0rc4`. Regenerate your lockfile if you use one.
 2. Install the updated project in a fresh virtual environment. Both distributions provide the `langchain_community` import namespace, so install one per environment. If another dependency still requires `langchain-community`, resolve that requirement before switching.
 3. Keep the existing imports and loader calls in your Python code.
 
 To try the three loaders in a fresh environment, install the release candidate from PyPI.
 
 ```bash
-python -m pip install "document-loader-compat[basic-loaders]==0.1.0rc3"
+python -m pip install "document-loader-compat[basic-loaders]==0.1.0rc4"
 ```
 
 ```python
@@ -36,7 +36,7 @@ Other integrations still require their optional libraries, services and configur
 
 ## Verified loader coverage
 
-For `0.1.0rc3`, the [smoke tests](tests/loader_smoke.py) ran in a fresh Python 3.13 environment with `[basic-loaders]` and without `langchain-classic`. The tests compared the resulting documents and metadata with `0.1.0rc2`.
+For `0.1.0rc3`, the [smoke tests](https://github.com/jamm-king/document-loader-compat/blob/v0.1.0rc3/tests/loader_smoke.py) ran in a fresh Python 3.13 environment with `[basic-loaders]` and without `langchain-classic`. The tests compared the resulting documents and metadata with `0.1.0rc2`.
 
 | Loader | Verified behavior |
 | --- | --- |

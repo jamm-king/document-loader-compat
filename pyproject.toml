@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "document-loader-compat"
-version = "0.1.0rc3"
+version = "0.1.0rc4"
 description = "Independent compatibility fork for LangChain Community document loaders"
 readme = "README.md"
 requires-python = "<4.0.0,>=3.10.0"
