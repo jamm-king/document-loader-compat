@@ -7,7 +7,7 @@ Document Loader Compat is an independent fork of `langchain-community==0.4.2` fo
 Use a fresh virtual environment. Install a built release candidate wheel with pip.
 
 ```bash
-python -m pip install "./document_loader_compat-0.1.0rc1-py3-none-any.whl[basic-loaders]"
+python -m pip install "./document_loader_compat-0.1.0rc2-py3-none-any.whl[basic-loaders]"
 ```
 
 ```python

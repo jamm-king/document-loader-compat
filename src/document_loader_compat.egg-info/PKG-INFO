@@ -1,8 +1,10 @@
 Metadata-Version: 2.4
 Name: document-loader-compat
-Version: 0.1.0rc1
+Version: 0.1.0rc2
 Summary: Independent compatibility fork for LangChain Community document loaders
 License-Expression: MIT
+Project-URL: Source, https://github.com/jamm-king/document-loader-compat
+Project-URL: Issues, https://github.com/jamm-king/document-loader-compat/issues
 Project-URL: Upstream, https://github.com/langchain-ai/langchain-community
 Requires-Python: <4.0.0,>=3.10.0
 Description-Content-Type: text/markdown
@@ -33,7 +35,7 @@ Document Loader Compat is an independent fork of `langchain-community==0.4.2` fo
 Use a fresh virtual environment. Install a built release candidate wheel with pip.
 
 ```bash
-python -m pip install "./document_loader_compat-0.1.0rc1-py3-none-any.whl[basic-loaders]"
+python -m pip install "./document_loader_compat-0.1.0rc2-py3-none-any.whl[basic-loaders]"
 ```
 
 ```python

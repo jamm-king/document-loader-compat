@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "document-loader-compat"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Independent compatibility fork for LangChain Community document loaders"
 readme = "README.md"
 requires-python = "<4.0.0,>=3.10.0"
@@ -29,6 +29,8 @@ dependencies = [
 basic-loaders = ["beautifulsoup4>=4.11,<5", "pypdf>=4,<8"]
 
 [project.urls]
+Source = "https://github.com/jamm-king/document-loader-compat"
+Issues = "https://github.com/jamm-king/document-loader-compat/issues"
 Upstream = "https://github.com/langchain-ai/langchain-community"
 
 [tool.setuptools.packages.find]
