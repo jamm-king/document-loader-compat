@@ -7,7 +7,7 @@ Document Loader Compat is an independent fork of `langchain-community==0.4.2` fo
 Use a fresh virtual environment. Install a built release candidate wheel with pip.
 
 ```bash
-python -m pip install "./document_loader_compat-0.1.0rc2-py3-none-any.whl[basic-loaders]"
+python -m pip install "./document_loader_compat-0.1.0rc3-py3-none-any.whl[basic-loaders]"
 ```
 
 ```python
@@ -16,11 +16,19 @@ from langchain_community.document_loaders import TextLoader, PyPDFLoader, WebBas
 docs = TextLoader("notes.txt", encoding="utf-8").load()
 ```
 
-The `basic-loaders` extra installs `pypdf` and `beautifulsoup4`. Other integrations still require their original optional libraries, services and configuration.
+The base distribution requires `langchain-core`. Choose extras for the features you use:
+
+| Extra | When to use it |
+| --- | --- |
+| `basic-loaders` | Install `pypdf` for `PyPDFLoader` and `beautifulsoup4` for `WebBaseLoader`. `TextLoader` works with the base installation. |
+| `text-splitters` | Use `load_and_split()` with its default splitter or split text with the Telegram and Oracle integrations. The `oracleai` module requires this extra at import time. |
+| `classic` | Use bundled integrations that still import `langchain-classic`, such as the legacy agent toolkits and chains. |
+
+Other integrations still require their optional libraries, services and configuration.
 
 ## Compatibility
 
-The baseline is upstream 0.4.2, including its public exports, loader submodules, aliases and runtime requirements. Loader implementation files are copied unchanged from the upstream wheel. The package entry point uses the fork's distribution metadata for `langchain_community.__version__`.
+The baseline is upstream 0.4.2, including its public exports, loader submodules and aliases. `DocumentLoaderAsParser` uses the base types from `langchain-core`. The package entry point uses the fork's distribution metadata for `langchain_community.__version__`.
 
 The fork and the upstream distribution both install into `langchain_community`. Install only one of them in an environment. If another dependency declares `Requires-Dist: langchain-community`, update that dependency before switching. Python package installers resolve that declaration by distribution name.
 

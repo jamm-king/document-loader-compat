@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "document-loader-compat"
-version = "0.1.0rc2"
+version = "0.1.0rc3"
 description = "Independent compatibility fork for LangChain Community document loaders"
 readme = "README.md"
 requires-python = "<4.0.0,>=3.10.0"
@@ -13,7 +13,6 @@ license-files = ["LICENSE"]
 dependencies = [
     'aiohttp<4.0.0,>=3.8.3',
     'httpx-sse<1.0.0,>=0.4.0',
-    'langchain-classic<2.0.0,>=1.0.7',
     'langchain-core<2.0.0,>=1.4.0',
     'langsmith<1.0.0,>=0.1.125',
     "numpy>=1.26.2; python_version < '3.13'",
@@ -27,6 +26,8 @@ dependencies = [
 
 [project.optional-dependencies]
 basic-loaders = ["beautifulsoup4>=4.11,<5", "pypdf>=4,<8"]
+text-splitters = ["langchain-text-splitters>=1.1.2,<2.0.0"]
+classic = ["langchain-classic>=1.0.7,<2.0.0"]
 
 [project.urls]
 Source = "https://github.com/jamm-king/document-loader-compat"

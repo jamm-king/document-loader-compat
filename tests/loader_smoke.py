@@ -75,10 +75,17 @@ if __name__ == "__main__":
         sys.path.insert(0, sys.argv[1])
     else:
         assert metadata.version("document-loader-compat")
-        try:
-            metadata.distribution("langchain-community")
-        except metadata.PackageNotFoundError:
-            pass
-        else:
-            raise AssertionError("Test environment includes the upstream distribution")
+        for package in ("langchain", "langchain-classic", "langchain-community", "langchain-text-splitters"):
+            try:
+                metadata.distribution(package)
+            except metadata.PackageNotFoundError:
+                continue
+            raise AssertionError(f"Core-only test environment includes {package}")
+
+        from langchain_community.document_loaders.parsers.documentloader_adapter import (
+            DocumentLoaderAsParser,
+        )
+        from langchain_core.document_loaders import BaseBlobParser
+
+        assert issubclass(DocumentLoaderAsParser, BaseBlobParser)
     print(json.dumps(snapshot(), sort_keys=True))

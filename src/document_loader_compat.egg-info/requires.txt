@@ -1,6 +1,5 @@
 aiohttp<4.0.0,>=3.8.3
 httpx-sse<1.0.0,>=0.4.0
-langchain-classic<2.0.0,>=1.0.7
 langchain-core<2.0.0,>=1.4.0
 langsmith<1.0.0,>=0.1.125
 pydantic-settings<3.0.0,>=2.10.1
@@ -18,3 +17,9 @@ numpy>=2.1.0
 [basic-loaders]
 beautifulsoup4<5,>=4.11
 pypdf<8,>=4
+
+[classic]
+langchain-classic<2.0.0,>=1.0.7
+
+[text-splitters]
+langchain-text-splitters<2.0.0,>=1.1.2
